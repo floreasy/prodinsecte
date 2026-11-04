@@ -166,7 +166,7 @@ form.sent + .form-success, form.sent .form-success { display: block; }
                 <label for="f-msg">Votre message</label>
                 <textarea id="f-msg" name="message" required="required" placeholder="Bonjour Victor, …"></textarea>
               </div>
-              <p id="form-error" style="display: none; color: var(--ocre-deep); font-weight: 700; margin: 0 0 14px;">
+              <p id="form-error" role="alert" style="display: none; color: var(--ocre-deep); font-weight: 700; margin: 0 0 14px;">
                 Merci de renseigner votre nom, un e-mail valide et un message.
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
@@ -317,7 +317,7 @@ form.sent + .form-success, form.sent .form-success { display: block; }
         }
       })
       .catch(function () {
-        err.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous directement à prod.insectes06@gmail.com.";
+        err.innerHTML = "L'envoi a échoué. Réessayez ou écrivez-nous directement à <a href=\"mailto:prod.insectes06@gmail.com\">prod.insectes06@gmail.com</a>.";
         err.style.display = 'block';
         if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
       });
