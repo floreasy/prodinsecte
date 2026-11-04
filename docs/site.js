@@ -1,5 +1,42 @@
 /* Prod'Insectes — comportements partagés : reveal au scroll, jauges, nav mobile */
 (function () {
+  // Mesure des contacts directs : clics sur les liens mailto:, tel: et sms:.
+  //
+  // Le formulaire envoie déjà generate_lead (contact.html) ; les autres chemins
+  // de commande (« Commander par mail », téléphone, SMS) ne laissaient aucune
+  // trace. Écouteur délégué, posé en tête : plus bas, la branche
+  // prefers-reduced-motion quitte la fonction par un return.
+  // Pas de preventDefault : la messagerie s'ouvre sans attendre l'envoi.
+  // Ni l'adresse, ni le numéro, ni l'objet ne partent : seulement leur nature.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest
+      ? e.target.closest('a[href^="mailto:"], a[href^="tel:"], a[href^="sms:"]')
+      : null;
+    if (!a || !window.gtag) return;
+
+    var href = a.getAttribute('href');
+    var scheme = href.slice(0, href.indexOf(':')).toLowerCase();
+    var method = scheme === 'mailto' ? 'mail' : scheme;
+
+    var intent = 'autre';
+    if (method === 'mail') {
+      var objet = '';
+      var m = /[?&]subject=([^&]*)/i.exec(href);
+      if (m) {
+        try { objet = decodeURIComponent(m[1]); } catch (err) { objet = m[1]; }
+      }
+      if (/^commande/i.test(objet)) intent = 'commande';
+      else if (/professionnelle/i.test(objet)) intent = 'pro';
+    }
+
+    window.gtag('event', 'contact_click', {
+      method: method,
+      intent: intent,
+      link_location: a.closest('footer, .site-footer') ? 'footer' : 'page',
+      link_page: window.location.pathname
+    });
+  });
+
   // Menu mobile
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
