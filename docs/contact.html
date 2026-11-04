@@ -82,6 +82,14 @@
   color: var(--ocre-deep);
 }
 .info-list a { text-decoration: underline; text-underline-offset: 3px; }
+#form-error a { text-underline-offset: 3px; }
+.form-note {
+  margin: 18px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.form-note a { text-decoration: underline; text-underline-offset: 3px; }
 .form-success {
   display: none;
   border: var(--border);
@@ -173,6 +181,12 @@ form.sent + .form-success, form.sent .form-success { display: block; }
                 <button class="btn btn-primary" type="submit">Envoyer le message</button>
                 <a href="mailto:prod.insectes06@gmail.com" style="font-size: 0.92rem;">ou écrire directement par mail</a>
               </div>
+              <p class="form-note">
+                Vos données servent à traiter votre demande ou votre commande. Elles sont
+                transmises à Prod'Insectes (Victor Burte) via le service FormSubmit et
+                conservées 3&nbsp;ans après le dernier échange.
+                <a href="mentions-legales#donnees-personnelles">Données personnelles et vos droits</a>
+              </p>
             </div>
             <div class="form-success" role="status">
               <strong>Message envoyé — merci !</strong>
