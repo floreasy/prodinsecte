@@ -63,6 +63,8 @@
   margin: 34px 0 10px;
 }
 .legal h2:first-of-type { margin-top: 0; }
+/* ancre visée depuis contact : dégager le header collant (84 px) */
+.legal h2[id] { scroll-margin-top: 104px; }
 .legal p, .legal address {
   margin: 0 0 10px;
   line-height: 1.62;
@@ -146,7 +148,7 @@
           écrite préalable, est interdite.
         </p>
 
-        <h2>Données personnelles (RGPD)</h2>
+        <h2 id="donnees-personnelles">Données personnelles (RGPD)</h2>
         <p>
           Le <strong>formulaire de contact</strong> collecte votre nom, votre adresse e-mail, votre
           profil et votre message, dans le seul but de traiter et répondre à votre demande. Ces
@@ -155,8 +157,8 @@
         <p>
           Les messages envoyés via le formulaire sont acheminés par e-mail à l'aide du service
           tiers <strong>FormSubmit</strong> (formsubmit.co), qui agit comme sous-traitant pour la
-          seule transmission du message. Les données sont conservées le temps nécessaire au
-          traitement de votre demande.
+          seule transmission du message. Les données sont conservées 3&nbsp;ans après le dernier
+          échange.
         </p>
         <p>
           Conformément au Règlement général sur la protection des données (RGPD) et à la loi
