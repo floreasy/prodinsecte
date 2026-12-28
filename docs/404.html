@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"></meta>
+<meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+<meta name="robots" content="noindex"></meta>
+<!-- Page d'erreur 404, servie par le serveur à la place de toute adresse inconnue
+     (error_page 404 /404.html;). Elle peut donc s'afficher sous n'importe quel
+     chemin, /a/b/c compris : tous ses liens et ressources partent de la racine.
+     Hors sitemap, pas de canonical. -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BSKLV8MP2N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  // Consent Mode v2 — mesure d'audience refusée par défaut (RGPD / CNIL)
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+  try {
+    if (localStorage.getItem('prodinsectes-consent') === 'granted') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) {}
+
+  gtag('config', 'G-BSKLV8MP2N');
+</script>
+<script src="/consent.js" defer></script>
+<title>Page introuvable — Prod'Insectes</title>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-700-latin.woff2" crossorigin></link>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/karla-400-latin.woff2" crossorigin></link>
+<link rel="stylesheet" href="/fonts.css"></link>
+<link rel="stylesheet" href="/site.css?v=20260701"></link>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png"></link>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png"></link>
+<link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any"></link>
+<link rel="apple-touch-icon" href="/assets/favicon_io/apple-touch-icon.png"></link>
+<link rel="manifest" href="/assets/favicon_io/site.webmanifest"></link>
+<meta name="theme-color" content="#E8DBBD"></meta>
+<script src="/theme-boot.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">
+      <img src="/assets/logo-prod-insectes.png" alt="Prod'Insectes — élevage artisanal de vers de farine à Antibes">
+    </a>
+    <nav class="site-nav" id="nav" aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/produits">Nos produits</a>
+      <a href="/demarche">La démarche</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="band band-paper" data-screen-label="Page introuvable">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Erreur 404 <span class="dot">●</span> Page introuvable</span>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4.4vw, 3.2rem);">Cette page n'existe pas</h1>
+        <p class="lead">L'adresse a peut-être changé, ou le lien contient une faute de frappe.
+        Nos produits et nos coordonnées sont à un clic.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+        <a class="btn btn-primary" href="/produits">Découvrir nos produits</a>
+        <a class="btn btn-outline" href="/contact">Nous contacter</a>
+        <a class="btn btn-outline" href="/">Retour à l'accueil</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Prod'Insectes <span class="leaf">●</span></p>
+        <p style="max-width: 40ch; opacity: 0.85;">
+          Élevage artisanal de vers de farine à Antibes (Alpes-Maritimes).
+          Alimentation animale naturelle et engrais organique bio, en économie circulaire.
+        </p>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/produits">Nos produits</a></li>
+          <li><a href="/demarche">La démarche</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:prod.insectes06@gmail.com">prod.insectes06@gmail.com</a></li>
+          <li><a href="tel:+33671764820">06 71 76 48 20</a></li>
+          <li>298 Chemin du Petit Four, 06600 Antibes</li>
+          <li><a href="https://www.linkedin.com/company/prod-insectes" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-baseline">
+      <span>© 2026 Prod'Insectes — Antibes, Alpes-Maritimes</span>
+      <span class="footer-legal-links">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="#" data-cookie-settings>Gérer les cookies</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script src="/site.js"></script>
+
+</body>
+</html>
