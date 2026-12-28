@@ -82,6 +82,14 @@
   color: var(--ocre-deep);
 }
 .info-list a { text-decoration: underline; text-underline-offset: 3px; }
+#form-error a { text-underline-offset: 3px; }
+.form-note {
+  margin: 18px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.form-note a { text-decoration: underline; text-underline-offset: 3px; }
 .form-success {
   display: none;
   border: var(--border);
@@ -166,13 +174,19 @@ form.sent + .form-success, form.sent .form-success { display: block; }
                 <label for="f-msg">Votre message</label>
                 <textarea id="f-msg" name="message" required="required" placeholder="Bonjour Victor, …"></textarea>
               </div>
-              <p id="form-error" style="display: none; color: var(--ocre-deep); font-weight: 700; margin: 0 0 14px;">
+              <p id="form-error" role="alert" style="display: none; color: var(--ocre-deep); font-weight: 700; margin: 0 0 14px;">
                 Merci de renseigner votre nom, un e-mail valide et un message.
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
                 <button class="btn btn-primary" type="submit">Envoyer le message</button>
                 <a href="mailto:prod.insectes06@gmail.com" style="font-size: 0.92rem;">ou écrire directement par mail</a>
               </div>
+              <p class="form-note">
+                Vos données servent à traiter votre demande ou votre commande. Elles sont
+                transmises à Prod'Insectes (Victor Burte) via le service FormSubmit et
+                conservées 3&nbsp;ans après le dernier échange.
+                <a href="mentions-legales#donnees-personnelles">Données personnelles et vos droits</a>
+              </p>
             </div>
             <div class="form-success" role="status">
               <strong>Message envoyé — merci !</strong>
@@ -318,7 +332,7 @@ form.sent + .form-success, form.sent .form-success { display: block; }
         }
       })
       .catch(function () {
-        err.textContent = "L'envoi a échoué. Réessayez ou écrivez-nous directement à prod.insectes06@gmail.com.";
+        err.innerHTML = "L'envoi a échoué. Réessayez ou écrivez-nous directement à <a href=\"mailto:prod.insectes06@gmail.com\">prod.insectes06@gmail.com</a>.";
         err.style.display = 'block';
         if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
       });
